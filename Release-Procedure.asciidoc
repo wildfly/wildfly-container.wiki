@@ -11,7 +11,7 @@ There are 2 steps to release images for new versions of WildFly:
 
 # Prepare the Dockerfile for new versions of WildFly.
 
-1. Open a PR against this repository with updated data in the https://github.com/jboss-dockerfiles/wildfly/blob/master/Dockerfile#L15-L16[`Dockerfile`] for the two environment variables:  
+1. Open a PR against this repository with updated data in the https://github.com/jboss-dockerfiles/wildfly/blob/master/Dockerfile#L20-L21[`Dockerfile`] for the two environment variables:  
 ```
 ENV WILDFLY_VERSION=28.0.1.Final
 ENV WILDFLY_SHA1=8702fb7ba8d1249bf058e2223f662e5176b39d0d
