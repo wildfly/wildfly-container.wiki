@@ -1,17 +1,17 @@
 # Procedure to release new images
 
-WildFly Docker images are available from https://quay.io/repository/wildfly/wildfly.
+WildFly container images are available from https://quay.io/repository/wildfly/wildfly.
 
-They are built using a https://github.com/jboss-dockerfiles/wildfly/blob/master/.github/workflows/publish-release.yml[GitHub action].
+They are built using a https://github.com/wildfly/wildfly-container/blob/main/.github/workflows/publish-release.yml[GitHub action].
 
 There are 2 steps to release images for new versions of WildFly:
 
-* Update the Dockerfile to pull the new versions of WildFly
+* Update the `Dockerfile` to pull the new versions of WildFly
 * Create a tag from this GitHub repository to trigger the GitHub action
 
-# Prepare the Dockerfile for new versions of WildFly.
+# Prepare the `Dockerfile` for new versions of WildFly.
 
-1. Open a PR against this repository with updated data in the https://github.com/jboss-dockerfiles/wildfly/blob/master/Dockerfile#L20-L21[`Dockerfile`] for the two environment variables:  
+1. Open a PR against this repository with updated data in the https://github.com/wildfly/wildfly-container/blob/main/Dockerfile#L20-L21[`Dockerfile`] for the two environment variables:  
 ```
 ENV WILDFLY_VERSION=28.0.1.Final
 ENV WILDFLY_SHA1=8702fb7ba8d1249bf058e2223f662e5176b39d0d
@@ -27,7 +27,7 @@ ENV WILDFLY_SHA1=8702fb7ba8d1249bf058e2223f662e5176b39d0d
 
 Once the PR to update the WildFly version and checksum is merged, you can trigger the creation of new container images by creating a tag from GitHub UI
 
-* https://github.com/jboss-dockerfiles/wildfly/releases/new[Draft a new Release] from GitHub UI
+* https://github.com/wildfly/wildfly-container/releases/new[Draft a new Release] from GitHub UI
 ** The tag should be the updated version of WildFly 
 ** The target must point to the commit of the merged PR
 ** Auto generate the release notes
