@@ -11,15 +11,12 @@ There are 2 steps to release images for new versions of WildFly:
 
 # Prepare the `Dockerfile` for new versions of WildFly.
 
-1. Open a PR against this repository with updated data in the https://github.com/wildfly/wildfly-container/blob/main/Dockerfile#L20-L21[`Dockerfile`] for the two environment variables:  
+1. Open a PR against this repository with updated data in the https://github.com/wildfly/wildfly-container/blob/main/Dockerfile#L20-L21[`Dockerfile`] for the environment variable:  
 ```
 ENV WILDFLY_VERSION=28.0.1.Final
-ENV WILDFLY_SHA1=8702fb7ba8d1249bf058e2223f662e5176b39d0d
 ```
 ** The `WILDFLY_VERSION` corresponds to the WildFly version and will be used to download the `wildfly-$WILDFLY_VERSION.tar.gz` archive from the https://github.com/wildfly/wildfly/releases[GitHub Releases]. 
 *** This MUST be actual releases of WildFly (pre-releases do not provide stable URLS to download the archive)
-** The `WILDFLY_SHA1` corresponds to the checksum of the `tar.gz` archive and can be read from the `wildfly-$WILDFLY_VERSION.tar.gz.sha1`  from the https://github.com/wildfly/wildfly/releases[GitHub Releases]. 
-** https://github.com/jboss-dockerfiles/wildfly/pull/177[Example of a PR to update the Dockerfile]
 
 2. The PR can be open when WildFly is "pre-released" (as the checksum is known at that time) but *do not merge it before WildFly is actually released*.
 
