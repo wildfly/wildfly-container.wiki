@@ -22,7 +22,7 @@ ENV WILDFLY_VERSION=28.0.1.Final
 
 # Publish the container images for new versions of WildFly
 
-Once the PR to update the WildFly version and checksum is merged, you can trigger the creation of new container images by creating a tag from GitHub UI
+Once the PR to update the WildFly version is merged, you can trigger the creation of new container images by creating a tag from GitHub UI
 
 * https://github.com/wildfly/wildfly-container/releases/new[Draft a new Release] from GitHub UI
 ** The tag should be the updated version of WildFly 
